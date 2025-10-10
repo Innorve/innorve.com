@@ -1,0 +1,74 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/innorve_com/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Contact {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  company   String?
+  phone     String?
+  message   String?
+  source    String   @default("contact_form") // contact_form, blueprint_form, newsletter
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contacts")
+}
+
+model BlueprintRequest {
+  id             Int      @id @default(autoincrement())
+  companyName    String
+  contactName    String
+  email          String
+  phone          String?
+  industry       String
+  primaryChallenge String
+  preferredStart String?
+  employees      Int?
+  annualRevenue  String?
+  currentAI      String?
+  status         String   @default("new") // new, contacted, qualified, converted
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("blueprint_requests")
+}
+
+model ROICalculation {
+  id           Int      @id @default(autoincrement())
+  employees    Int
+  hourlyCost   Float
+  hoursPerWeek Float
+  errorRate    Float
+  annualSavings Float
+  paybackMonths Int
+  threeYearROI Float
+  email        String?
+  companyName  String?
+  industry     String?
+  createdAt    DateTime @default(now())
+
+  @@map("roi_calculations")
+}
+
+model AIAssessment {
+  id        Int      @id @default(autoincrement())
+  email     String?
+  companyName String?
+  industry  String?
+  score     Int
+  answers   Json     // Store all question answers
+  recommendations Json // Store personalized recommendations
+  maturityLevel String // beginner, intermediate, advanced
+  createdAt DateTime @default(now())
+
+  @@map("ai_assessments")
+}
